@@ -1,0 +1,12 @@
+node_modules/
+# cf's Build Output and local state
+.cloudflare/
+.wrangler/
+
+.env
+.env.*
+
+# Local mise and hk overrides
+mise.local.toml
+mise.local.lock
+hk.local.pkl
