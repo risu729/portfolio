@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@risu729/tsconfigs/bundler",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    // The shared preset enables incremental builds.
+    "incremental": false,
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["bun"]
+  },
+  "include": ["public/**/*.js", "test/**/*.ts", "cloudflare.config.ts"]
+}

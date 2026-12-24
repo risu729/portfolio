@@ -1,0 +1,79 @@
+:root {
+  /* The shadow under the squirrel in risu's icon. */
+  --sky: #7fcfd6;
+  --outline: #1d0f0a;
+  --fur: #ffd6b0;
+  --acorn: #8f3a26;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sky);
+  color: var(--outline);
+  font-family:
+    ui-rounded, "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", Nunito, system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  min-height: 100dvh;
+  padding: 1.5rem 1.5rem 22vh;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3.5rem, 17vw, 10rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+ul {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: block;
+  min-width: 4rem;
+  padding: 0.6rem 1.4rem;
+  border: 3px solid var(--outline);
+  border-radius: 999px;
+  background: var(--fur);
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+a:hover {
+  background: var(--acorn);
+  color: #fff;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--acorn);
+  outline-offset: 3px;
+}
+
+/* In front of the text, so a passing squirrel hides it for a moment instead of
+   mixing with it. Clicks go through to the links. */
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
