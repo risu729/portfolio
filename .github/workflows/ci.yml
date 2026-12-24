@@ -1,0 +1,77 @@
+name: CI
+'on':
+  pull_request: {}
+  push:
+    branches:
+      - main
+  workflow_dispatch: {}
+permissions: {}
+defaults:
+  run:
+    shell: bash
+# A newer PR push cancels the older run. Runs on main wait for each other, and
+# GitHub keeps only the latest queued one.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  checks:
+    name: CI Check
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install tools
+        uses: jdx/mise-action@v5.6.2
+        with:
+          version: 2026.12.15
+      - name: Check, test and build
+        run: mise run ci
+        env:
+          # Read-only job token for arbitre's online lookups of upstream
+          # actions.
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Validate the Build Output
+        uses: risu729/wrangler-deploy-action@v4.2.0
+        with:
+          mode: dry-run
+          worker: portfolio
+  deploy:
+    name: Deploy
+    needs: checks
+    if: >-
+      ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    environment: production
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install tools
+        uses: jdx/mise-action@v5.6.2
+        with:
+          version: 2026.12.15
+          # Production deploys must not restore a potentially poisoned cache.
+          cache: false
+      # Runs before any step that holds the token.
+      - name: Build the Worker
+        run: mise run build
+      - name: Deploy the Worker
+        uses: risu729/wrangler-deploy-action@v4.2.0
+        with:
+          mode: production
+          worker: portfolio
+          # Attach the route in cloudflare.config.ts.
+          deploy-triggers: 'true'
+          cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -1,0 +1,74 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+min_version = "2026.12.11"
+
+[tools]
+bun = "1.5.0"
+node = "26.15.1"
+hk = "2.18.0"
+oxlint = "1.99.0"
+"aqua:oxc-project/oxc/oxfmt" = "0.84.0"
+arbitre = "v3.1.0"
+shellcheck = "0.12.0"
+gh-actions-lock = "0.5.1"
+tombi = "1.12.2"
+rumdl = "0.4.3"
+"aqua:owenlamont/ryl" = "0.30.1"
+pkl = "0.33.2"
+betterleaks = "v2.0.3"
+
+[settings]
+# Required by [deps].
+experimental = true
+# Create mise.lock for new configs as well (unset only maintains existing ones).
+# Lock mise's default platforms except Intel macOS and Windows.
+lockfile = true
+lockfile_platforms = [
+  "linux-x64",
+  "linux-x64-musl",
+  "linux-arm64",
+  "linux-arm64-musl",
+  "macos-arm64",
+]
+
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+# mise run and mise exec install the locked dependencies first when an input changed.
+[deps.bun]
+auto = true
+run = "bun install --frozen-lockfile"
+
+[tasks.dev]
+description = "Serve the page locally."
+run = "cf dev -- --assets public"
+
+[tasks.build]
+description = "Write the Worker's Build Output from public/ and validate it without uploading."
+# The deploy action passes --mode production and refuses Build Output recorded with another mode.
+run = "cf deploy public --dry-run --mode production"
+
+[tasks.test]
+description = "Run the unit tests."
+run = "bun test"
+
+[tasks.check]
+description = "Run all linters, security checks and type checking."
+# In GitHub Actions, also report findings as annotations and in the job summary.
+# There it also runs hk's `ci` profile (GitHub API checks, hk-config ADR 0004).
+run = "hk check {% if env.GITHUB_ACTIONS is defined %}--github-annotations --profile ci {% endif %}--all --no-progress --no-fail-fast"
+
+[tasks.ci]
+description = "Run the same checks as GitHub Actions."
+depends = ["check", "test", "build"]
+
+[tasks.fix]
+description = "Apply formatter and linter fixes."
+run = "hk fix --all --no-progress --no-fail-fast"
+
+[hooks]
+postinstall = """
+{% if env.CI is undefined %}
+  hk install --mise
+{% endif %}
+"""
