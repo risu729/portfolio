@@ -11,6 +11,9 @@ version small.
   (risu, 2026-12-24).
 - `public/risu.png` is risu's GitHub avatar with the white background and the
   shadow removed. `public/icon.png` is the same picture at 64 x 64 pixels.
+- Keep `https://takuk.me/risu.png` working. The Cloudflare Access login page and
+  the Gateway block page load it as their logo
+  ([infra](https://github.com/risu729/infra/blob/main/docs/zone-common-settings.md)).
 - Keep the icon and every picture made from it out of the MIT License
   (risu, 2026-12-24). List each file in [README.md](README.md#license) and
   [LICENSE](LICENSE).
