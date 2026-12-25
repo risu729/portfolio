@@ -25,10 +25,10 @@ version small.
 
 ## Hosting
 
-- `cloudflare.config.ts` attaches the Worker to the route `takuk.me/*`. The apex
-  DNS record, the `www` redirect and the redirect from `risunosu.com` belong to
-  [infra](https://github.com/risu729/infra). Do not turn the route into a Custom
-  Domain, which would replace that DNS record.
+- The route `takuk.me/*`, the apex DNS record, the `www` redirect and the
+  redirect from `risunosu.com` belong to
+  [infra](https://github.com/risu729/infra). Do not declare a route or a Custom
+  Domain in `cloudflare.config.ts`.
 - Never change routes of other `takuk.me` hosts. The deployment token could,
   because its Workers Routes grant covers the zone.
 - A push to `main` deploys after `CI Check` passes

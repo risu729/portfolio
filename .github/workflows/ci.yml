@@ -71,7 +71,8 @@ jobs:
         with:
           mode: production
           worker: portfolio
-          # Attach the route in cloudflare.config.ts.
+          # Apply the workers.dev and preview URL settings of
+          # cloudflare.config.ts.
           deploy-triggers: 'true'
           cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
