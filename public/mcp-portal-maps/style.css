@@ -1,0 +1,22 @@
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  background: #fff;
+  color: #1d0f0a;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+}
+
+a {
+  color: #8f3a26;
+}
+
+code {
+  overflow-wrap: anywhere;
+}

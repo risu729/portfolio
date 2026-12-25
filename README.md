@@ -1,8 +1,8 @@
 # portfolio
 
-The site at [takuk.me](https://takuk.me/). For now it is one page where the
-squirrel from my icon hops around, with links to my X and GitHub accounts. A
-portfolio will replace it.
+The site at [takuk.me](https://takuk.me/). For now its front page is the squirrel
+from my icon hopping around, with links to my X and GitHub accounts. A portfolio
+will replace it. `public/mcp-portal-maps/` describes a Google app that I use.
 
 ## Development
 
