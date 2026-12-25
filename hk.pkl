@@ -10,6 +10,7 @@ steps =
       "oxlint"
       "oxfmt"
       "github-actions"
+      "cf-config"
       "tombi"
       "rumdl"
       "ryl"
